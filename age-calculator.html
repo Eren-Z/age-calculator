@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Age Calculator</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: black;
+      color: white;
+      text-align: center;
+    }
+    .box {
+      margin-top: 50px;
+      padding: 20px;
+      border: 2px solid white;
+    }
+    h2 {
+      color: cyan;
+      text-shadow: 0px 0px 5px cyan;
+    }
+    input {
+      margin: 5px;
+    }
+    button {
+      margin: 10px;
+      padding: 5px 10px;
+      background: purple;
+      color: white;
+      border: none;
+    }
+    button:hover {
+      background: magenta;
+      box-shadow: 0px 0px 5px magenta;
+    }
+    #result {
+      margin-top: 15px;
+      color: lime;
+      text-shadow: 0px 0px 5px lime;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Age Calculator</h2>
+    <p>Pick two dates:</p>
+    <input type="date" id="date1"><br>
+    <input type="date" id="date2"><br>
+    <button onclick="calc()">Calculate</button>
+    <div id="result"></div>
+    <button onclick="darkMode()">Toggle Dark Mode</button>
+  </div>
+  
+  <script>
+    function calc() {
+      var d1 = document.getElementById("date1").value;
+      var d2 = document.getElementById("date2").value;
+      if (d1=="" || d2=="") {
+        document.getElementById("result").innerHTML = "Please pick both dates.";
+        return;
+      }
+	  
+      var date1 = new Date(d1);
+      var date2 = new Date(d2);
+	  
+      if (date2 < date1) {
+        document.getElementById("result").innerHTML = "Second date must be later.";
+        return;
+      }
+	  
+      var years = date2.getFullYear() - date1.getFullYear();
+      var months = date2.getMonth() - date1.getMonth();
+      var days = date2.getDate() - date1.getDate();
+	  
+      if (days < 0) {
+        months--;
+        var prevMonthDays = new Date(date2.getFullYear(), date2.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+	  
+      document.getElementById("result").innerHTML =
+        "Difference: " + years + " years, " + months + " months, " + days + " days.";
+    }
+	
+    function darkMode() {
+      if (document.body.style.background == "black") {
+        document.body.style.background = "white";
+        document.body.style.color = "black";
+      } else {
+        document.body.style.background = "black";
+        document.body.style.color = "white";
+      }
+    }
+  </script>
+</body>
+</html>
